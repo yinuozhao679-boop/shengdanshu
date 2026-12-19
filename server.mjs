@@ -23,5 +23,5 @@ createServer(async(r,t)=>{
  let v=await app.fetch(req,{BUCKET,ASSETS})
  t.writeHead(v.status,Object.fromEntries(v.headers));t.end(Buffer.from(await v.arrayBuffer()))
  }catch{t.writeHead(500);t.end()}
-}).listen(port,'127.0.0.1',()=>console.log(origin))
+}).listen(port,'0.0.0.0',()=>console.log(origin))
 
